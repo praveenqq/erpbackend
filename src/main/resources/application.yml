@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: erp-backend
+  profiles:
+    active: dev
+  datasource:
+    hikari:
+      pool-name: ErpHikariPool
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      auto-commit: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+erp:
+  jwt:
+    secret: ${ERP_JWT_SECRET:change-me-in-production-use-at-least-256-bits-secret-key}
+    expiration-ms: 86400000
+  tenancy:
+    header-name: X-Tenant-Id
+    subdomain-enabled: false

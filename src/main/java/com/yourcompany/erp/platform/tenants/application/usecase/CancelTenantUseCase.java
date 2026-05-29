@@ -1,0 +1,31 @@
+package com.yourcompany.erp.platform.tenants.application.usecase;
+
+import com.yourcompany.erp.platform.tenants.domain.Tenant;
+import com.yourcompany.erp.platform.tenants.domain.event.TenantCancelledEvent;
+import com.yourcompany.erp.platform.tenants.infrastructure.cache.TenantLookupCache;
+import com.yourcompany.erp.platform.tenants.infrastructure.messaging.TenantEventPublisher;
+import com.yourcompany.erp.platform.tenants.infrastructure.persistence.TenantPersistence;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.UUID;
+
+@Component
+@RequiredArgsConstructor
+public class CancelTenantUseCase {
+
+    private final TenantPersistence tenantPersistence;
+    private final TenantEventPublisher eventPublisher;
+    private final TenantLookupCache tenantLookupCache;
+
+    @Transactional
+    public Tenant execute(UUID tenantId, String reason) {
+        Tenant tenant = tenantPersistence.getById(tenantId);
+        tenant.cancel(reason);
+        tenant = tenantPersistence.save(tenant);
+        tenantLookupCache.invalidate(tenant);
+        eventPublisher.publish(new TenantCancelledEvent(tenantId, reason), tenantId);
+        return tenant;
+    }
+}

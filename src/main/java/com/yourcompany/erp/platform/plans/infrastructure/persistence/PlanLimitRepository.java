@@ -1,0 +1,13 @@
+package com.yourcompany.erp.platform.plans.infrastructure.persistence;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.UUID;
+
+public interface PlanLimitRepository extends JpaRepository<PlanLimitJpaEntity, UUID> {
+
+    List<PlanLimitJpaEntity> findByPlanVersionId(UUID planVersionId);
+
+    void deleteByPlanVersionId(UUID planVersionId);
+}

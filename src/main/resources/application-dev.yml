@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${ERP_DB_HOST:localhost}:${ERP_DB_PORT:5432}/${ERP_DB_NAME:erp_db}
+    username: ${ERP_DB_APP_USER:erp_app}
+    password: ${ERP_DB_APP_PASSWORD:erp_app_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    user: ${ERP_DB_APP_USER:erp_app}
+    password: ${ERP_DB_APP_PASSWORD:erp_app_password}
+
+logging:
+  level:
+    com.yourcompany.erp: DEBUG
+    org.springframework.security: INFO
+    org.flywaydb: INFO

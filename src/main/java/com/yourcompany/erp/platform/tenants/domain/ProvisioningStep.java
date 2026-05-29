@@ -1,0 +1,17 @@
+package com.yourcompany.erp.platform.tenants.domain;
+
+public enum ProvisioningStep {
+    CREATE_TENANT,
+    CREATE_SUBSCRIPTION,
+    ENABLE_MODULES,
+    CREATE_COMPANY,
+    CREATE_ADMIN_USER,
+    SEED_ROLES,
+    SEED_PERMISSIONS,
+    SEED_WORKFLOW_TEMPLATES,
+    SEED_SETTINGS,
+    SEED_NUMBERING_SERIES,
+    CREATE_ADMIN_MEMBERSHIP,
+    SEED_ORG_DEFAULTS,
+    MARK_ACTIVE
+}
