@@ -24,19 +24,6 @@ public class WebConfig implements WebMvcConfigurer {
     }
 
     @Configuration
-    @Profile("dev")
-    static class DevCorsConfig implements WebMvcConfigurer {
-
-        @Override
-        public void addCorsMappings(CorsRegistry registry) {
-            registry.addMapping("/**")
-                    .allowedOriginPatterns("*")
-                    .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
-                    .allowedHeaders("*");
-        }
-    }
-
-    @Configuration
     @Profile("!dev & !test")
     @RequiredArgsConstructor
     static class ProductionCorsConfig implements WebMvcConfigurer {

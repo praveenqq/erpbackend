@@ -1,10 +1,13 @@
 package com.yourcompany.erp.security.config;
 
+import com.yourcompany.erp.security.dev.DevAuthenticationFilter;
 import com.yourcompany.erp.security.jwt.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -22,10 +25,12 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
+    private final ObjectProvider<DevAuthenticationFilter> devAuthenticationFilter;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+                .cors(Customizer.withDefaults())
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
@@ -42,8 +47,10 @@ public class SecurityConfig {
                                         "PLAN_CREATE", "PLAN_UPDATE", "PLAN_PUBLISH", "PLAN_DEPRECATE",
                                         "PLAN_VIEW_INTERNAL", "PLAN_PRICE_MANAGE", "PLAN_LIMIT_MANAGE",
                                         "PLAN_ENTITLEMENT_MANAGE")
-                        .anyRequest().authenticated())
-                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+                        .anyRequest().authenticated());
+        http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+        devAuthenticationFilter.ifAvailable(filter ->
+                http.addFilterBefore(filter, jwtAuthenticationFilter.getClass()));
         return http.build();
     }
 

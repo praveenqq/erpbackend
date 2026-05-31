@@ -27,6 +27,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
+        var existing = SecurityContextHolder.getContext().getAuthentication();
+        if (existing != null && existing.isAuthenticated()) {
+            filterChain.doFilter(request, response);
+            return;
+        }
         jwtClaimsExtractor.extractBearerToken(request).ifPresent(token -> {
             try {
                 Claims claims = jwtTokenService.parseClaims(token);

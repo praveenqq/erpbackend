@@ -4,6 +4,7 @@ import com.yourcompany.erp.security.currentuser.CurrentUserProvider;
 import com.yourcompany.erp.tenancy.context.TenantContext;
 import com.yourcompany.erp.tenancy.context.TenantContextHolder;
 import jakarta.servlet.http.HttpServletRequest;
+import com.yourcompany.erp.security.config.DevSecurityProperties;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -15,6 +16,7 @@ public class TenantContextEnrichmentService {
 
     private final TenantMembershipService membershipService;
     private final CurrentUserProvider currentUserProvider;
+    private final DevSecurityProperties devSecurityProperties;
 
     public TenantContext enrich(TenantContext resolved, HttpServletRequest request) {
         if (resolved == null || resolved.tenantId() == null) {
@@ -31,7 +33,9 @@ public class TenantContextEnrichmentService {
 
         return currentUserProvider.getCurrentUser()
                 .map(user -> {
-                    membershipService.assertMembership(user.userId(), ctx.tenantId());
+                    if (!(devSecurityProperties.isEnabled() && devSecurityProperties.isBypassMembership())) {
+                        membershipService.assertMembership(user.userId(), ctx.tenantId());
+                    }
                     UUID companyId = user.companyId() != null ? user.companyId() : ctx.companyId();
                     return new TenantContext(
                             ctx.tenantId(),
@@ -47,6 +51,9 @@ public class TenantContextEnrichmentService {
     }
 
     public void validateCurrentContextMembership() {
+        if (devSecurityProperties.isEnabled() && devSecurityProperties.isBypassMembership()) {
+            return;
+        }
         TenantContext ctx = TenantContextHolder.get();
         if (ctx == null || ctx.tenantId() == null || ctx.superAdminMode()) {
             return;
