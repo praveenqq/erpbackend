@@ -1,0 +1,31 @@
+# Local profile: production-like security (Keycloak + DB permissions). Use for client demos.
+spring:
+  datasource:
+    url: jdbc:postgresql://${ERP_DB_HOST:localhost}:${ERP_DB_PORT:5432}/${ERP_DB_NAME:erp_db}
+    username: ${ERP_DB_APP_USER:erp_app}
+    password: ${ERP_DB_APP_PASSWORD:erp_app_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    show-sql: false
+  flyway:
+    enabled: true
+    user: ${ERP_DB_APP_USER:erp_app}
+    password: ${ERP_DB_APP_PASSWORD:erp_app_password}
+
+erp:
+  dev:
+    enabled: false
+  cors:
+    allowed-origins: http://localhost:3000,http://127.0.0.1:3000
+  security:
+    keycloak:
+      enabled: true
+      issuer-uri: ${ERP_KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/erp}
+  tenancy:
+    allow-header-resolver: false
+    subdomain-enabled: false
+
+logging:
+  level:
+    com.yourcompany.erp: INFO
+    org.springframework.security: INFO

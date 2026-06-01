@@ -33,8 +33,13 @@ public class CurrentUserProvider {
             List<String> permissions = jwtClaimsExtractor.extractClaims(request)
                     .map(c -> c.get("permissions", List.class))
                     .orElse(Collections.emptyList());
+            @SuppressWarnings("unchecked")
+            List<String> roles = jwtClaimsExtractor.extractClaims(request)
+                    .map(c -> c.get("roles", List.class))
+                    .orElse(Collections.emptyList());
             Set<String> permSet = permissions.stream().collect(Collectors.toSet());
-            return new CurrentUser(userId, tenantId, companyId, permSet);
+            Set<String> roleSet = roles.stream().collect(Collectors.toSet());
+            return new CurrentUser(userId, tenantId, companyId, permSet, roleSet);
         });
     }
 

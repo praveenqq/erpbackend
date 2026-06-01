@@ -65,7 +65,10 @@ public class TenantContextEnrichmentService {
     }
 
     private boolean isSystemRoute(HttpServletRequest request) {
-        String path = request.getRequestURI();
+        String path = request.getServletPath();
+        if (path == null || path.isBlank()) {
+            path = request.getRequestURI();
+        }
         return path.startsWith("/v1/super-admin")
                 || path.startsWith("/v1/superadmin")
                 || path.startsWith("/v1/platform/tenants");

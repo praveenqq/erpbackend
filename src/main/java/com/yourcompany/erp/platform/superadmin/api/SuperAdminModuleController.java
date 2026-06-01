@@ -7,9 +7,9 @@ import com.yourcompany.erp.platform.moduleaccess.application.ModuleActivationSer
 import com.yourcompany.erp.platform.moduleaccess.application.ModuleEntitlementQueryService;
 import com.yourcompany.erp.platform.moduleaccess.infrastructure.persistence.EntitlementAuditLogJpaEntity;
 import com.yourcompany.erp.platform.superadmin.api.dto.SuperAdminModuleRequest;
+import com.yourcompany.erp.platform.superadmin.api.dto.SuperAdminTenantModulesResponse;
 import com.yourcompany.erp.platform.superadmin.api.dto.TrialModuleRequest;
 import com.yourcompany.erp.platform.superadmin.application.SuperAdminModuleService;
-import com.yourcompany.erp.platform.tenants.api.dto.TenantModulesResponse;
 import com.yourcompany.erp.security.currentuser.CurrentUserProvider;
 import com.yourcompany.erp.security.permission.PermissionCode;
 import com.yourcompany.erp.tenancy.annotation.SystemOnly;
@@ -35,8 +35,9 @@ public class SuperAdminModuleController {
     @GetMapping
     @PreAuthorize("hasAnyAuthority('" + PermissionCode.SUPER_ADMIN_MODULE_MANAGE + "','"
             + PermissionCode.SUPER_ADMIN_ACCESS + "')")
-    public ApiResponse<TenantModulesResponse> list(@PathVariable UUID tenantId) {
-        return ApiResponse.ok(TenantModulesResponse.from(moduleService.getModules(tenantId)));
+    public ApiResponse<SuperAdminTenantModulesResponse> list(@PathVariable UUID tenantId) {
+        return ApiResponse.ok(SuperAdminTenantModulesResponse.from(
+                tenantId, entitlementQueryService.getModuleViews(tenantId)));
     }
 
     @PatchMapping("/{moduleCode}/enable")

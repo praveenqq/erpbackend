@@ -24,6 +24,9 @@ public class UserJpaEntity extends AuditableEntity {
     @Column(nullable = false)
     private String email;
 
+    @Column(name = "keycloak_subject", unique = true)
+    private String keycloakSubject;
+
     @Column(name = "password_hash")
     private String passwordHash;
 

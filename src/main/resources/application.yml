@@ -2,7 +2,7 @@ spring:
   application:
     name: erp-backend
   profiles:
-    active: dev
+    active: local
   datasource:
     hikari:
       pool-name: ErpHikariPool

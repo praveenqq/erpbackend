@@ -43,6 +43,11 @@ public class ExpenseController {
         return ApiResponse.ok(expenseService.listForTenant().stream().map(ExpenseResponse::from).toList());
     }
 
+    @GetMapping("/{id}")
+    public ApiResponse<ExpenseResponse> get(@PathVariable UUID id) {
+        return ApiResponse.ok(ExpenseResponse.from(expenseService.getById(id)));
+    }
+
     @PostMapping
     public ApiResponse<ExpenseResponse> create(@Valid @RequestBody CreateExpenseRequest request) {
         List<ExpenseLineItem> items = request.getLineItems().stream()

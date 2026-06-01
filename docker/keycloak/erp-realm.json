@@ -1,0 +1,96 @@
+{
+  "realm": "erp",
+  "enabled": true,
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "roles": {
+    "realm": [
+      { "name": "offline_access", "description": "${role_offline-access}" },
+      { "name": "uma_authorization", "description": "${role_uma_authorization}" },
+      { "name": "default-roles-erp", "description": "${role_default-roles}" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "erp-frontend",
+      "name": "GENEX ERP Frontend",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "rootUrl": "http://localhost:3000",
+      "baseUrl": "http://localhost:3000",
+      "redirectUris": ["http://localhost:3000/*"],
+      "webOrigins": ["http://localhost:3000", "+"],
+      "protocolMappers": [
+        {
+          "name": "tenant-id",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "tenant_id",
+            "claim.name": "tenant_id",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+  "users": [
+    {
+      "id": "00000000-0000-4000-8000-000000000010",
+      "username": "platform-admin@genex.io",
+      "email": "platform-admin@genex.io",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Platform",
+      "lastName": "Admin",
+      "attributes": {
+        "tenant_id": ["00000000-0000-4000-8000-000000000001"]
+      },
+      "credentials": [
+        { "type": "password", "value": "PlatformAdmin1!", "temporary": false }
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000020",
+      "username": "admin@acme.demo",
+      "email": "admin@acme.demo",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Acme",
+      "lastName": "Admin",
+      "attributes": {
+        "tenant_id": ["00000000-0000-4000-8000-000000000002"]
+      },
+      "credentials": [
+        { "type": "password", "value": "AcmeAdmin1!", "temporary": false }
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000030",
+      "username": "user@acme.demo",
+      "email": "user@acme.demo",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Acme",
+      "lastName": "User",
+      "attributes": {
+        "tenant_id": ["00000000-0000-4000-8000-000000000002"]
+      },
+      "credentials": [
+        { "type": "password", "value": "AcmeUser1!", "temporary": false }
+      ]
+    }
+  ]
+}

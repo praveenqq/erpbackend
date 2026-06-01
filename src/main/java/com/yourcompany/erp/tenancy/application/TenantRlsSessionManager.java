@@ -34,6 +34,15 @@ public class TenantRlsSessionManager {
         }
     }
 
+    public void bypassRls() {
+        try {
+            entityManager.createNativeQuery("SELECT set_config('app.bypass_rls', 'true', true)")
+                    .getSingleResult();
+        } catch (Exception ex) {
+            log.debug("RLS bypass skipped: {}", ex.getMessage());
+        }
+    }
+
     public void clear() {
         try {
             entityManager.createNativeQuery("SELECT set_config('app.tenant_id', '', true)")

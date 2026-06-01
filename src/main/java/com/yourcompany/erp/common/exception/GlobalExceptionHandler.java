@@ -16,7 +16,13 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler({BusinessException.class, DomainException.class})
     public ResponseEntity<ApiErrorResponse> handleBusiness(BusinessException ex) {
-        return ResponseEntity.badRequest()
+        HttpStatus status = switch (ex.getCode()) {
+            case "UNAUTHORIZED" -> HttpStatus.UNAUTHORIZED;
+            case "FORBIDDEN" -> HttpStatus.FORBIDDEN;
+            case "USER_NOT_FOUND", "TENANT_REQUIRED" -> HttpStatus.NOT_FOUND;
+            default -> HttpStatus.BAD_REQUEST;
+        };
+        return ResponseEntity.status(status)
                 .body(ApiErrorResponse.of(ex.getCode(), ex.getMessage()));
     }
 

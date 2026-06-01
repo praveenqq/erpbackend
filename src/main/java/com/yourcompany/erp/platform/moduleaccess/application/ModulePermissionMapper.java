@@ -17,7 +17,7 @@ public final class ModulePermissionMapper {
     private static final Map<ModuleCode, Set<String>> VIEW_PERMISSIONS = new EnumMap<>(ModuleCode.class);
 
     static {
-        VIEW_PERMISSIONS.put(ModuleCode.EMPLOYEES, Set.of(PermissionCode.EMPLOYEE_CREATE));
+        VIEW_PERMISSIONS.put(ModuleCode.EMPLOYEES, Set.of(PermissionCode.EMPLOYEE_VIEW, PermissionCode.EMPLOYEE_MANAGE));
         VIEW_PERMISSIONS.put(ModuleCode.EXPENSES, Set.of(PermissionCode.EXPENSE_APPROVE));
         VIEW_PERMISSIONS.put(ModuleCode.LEAVE, Set.of(PermissionCode.LEAVE_APPROVE));
         VIEW_PERMISSIONS.put(ModuleCode.REQUISITIONS, Set.of(PermissionCode.REQUISITION_APPROVE));

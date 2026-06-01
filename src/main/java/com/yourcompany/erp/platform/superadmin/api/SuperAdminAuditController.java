@@ -65,6 +65,7 @@ public class SuperAdminAuditController {
         String entityType;
         UUID entityId;
         Instant createdAt;
+        String details;
 
         static TenantAuditLogResponse from(AuditInternalApi.AuditEntrySnapshot entity) {
             return TenantAuditLogResponse.builder()
@@ -75,6 +76,7 @@ public class SuperAdminAuditController {
                     .entityType(entity.entityType())
                     .entityId(entity.entityId())
                     .createdAt(entity.createdAt())
+                    .details(entity.details())
                     .build();
         }
     }

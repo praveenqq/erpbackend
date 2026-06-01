@@ -84,4 +84,36 @@ public class TenantMembershipService {
     public List<UserTenantMembershipJpaEntity> listTenantsForUser(UUID userId) {
         return tenantMembershipRepository.findByUserIdAndStatus(userId, ACTIVE);
     }
+
+    @Transactional
+    public void replaceBranchScopes(UUID userId, UUID tenantId, List<UUID> branchIds) {
+        branchScopeRepository.findByUserIdAndTenantId(userId, tenantId)
+                .forEach(branchScopeRepository::delete);
+        if (branchIds == null) {
+            return;
+        }
+        for (UUID branchId : branchIds) {
+            UserBranchScopeJpaEntity scope = new UserBranchScopeJpaEntity();
+            scope.setUserId(userId);
+            scope.setTenantId(tenantId);
+            scope.setBranchId(branchId);
+            branchScopeRepository.save(scope);
+        }
+    }
+
+    @Transactional
+    public void replaceDepartmentScopes(UUID userId, UUID tenantId, List<UUID> departmentIds) {
+        departmentScopeRepository.findByUserIdAndTenantId(userId, tenantId)
+                .forEach(departmentScopeRepository::delete);
+        if (departmentIds == null) {
+            return;
+        }
+        for (UUID departmentId : departmentIds) {
+            UserDepartmentScopeJpaEntity scope = new UserDepartmentScopeJpaEntity();
+            scope.setUserId(userId);
+            scope.setTenantId(tenantId);
+            scope.setDepartmentId(departmentId);
+            departmentScopeRepository.save(scope);
+        }
+    }
 }

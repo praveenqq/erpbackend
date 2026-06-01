@@ -149,6 +149,14 @@ public class SubscriptionController {
                 lifecycleService.changePlan(id, request.getNewPlanId(), actor, request.getReason())));
     }
 
+    @GetMapping("/{id}/addons")
+    @PreAuthorize("hasAuthority('" + PermissionCode.SUBSCRIPTION_VIEW + "') or hasAuthority('" + PermissionCode.SUPER_ADMIN_ACCESS + "')")
+    public ApiResponse<java.util.List<SubscriptionAddonResponse>> listAddons(@PathVariable UUID id) {
+        return ApiResponse.ok(lifecycleService.listAddons(id).stream()
+                .map(SubscriptionAddonResponse::from)
+                .toList());
+    }
+
     @PostMapping("/{id}/addons")
     @PreAuthorize("hasAuthority('" + PermissionCode.SUBSCRIPTION_MANAGE + "')")
     public ApiResponse<SubscriptionAddonResponse> addAddon(@PathVariable UUID id,

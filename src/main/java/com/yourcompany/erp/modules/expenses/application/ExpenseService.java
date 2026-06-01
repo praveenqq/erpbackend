@@ -38,6 +38,14 @@ public class ExpenseService {
     }
 
     @Transactional(readOnly = true)
+    public ExpenseClaim getById(UUID id) {
+        UUID tenantId = tenantAccessGuard.requireTenantId();
+        return expenseClaimRepository.findByIdAndTenantId(id, tenantId)
+                .map(expenseClaimMapper::toDomain)
+                .orElseThrow(() -> new com.yourcompany.erp.common.exception.ResourceNotFoundException("Expense", id));
+    }
+
+    @Transactional(readOnly = true)
     public List<ExpenseClaim> listForTenant() {
         UUID tenantId = tenantAccessGuard.requireTenantId();
         return expenseClaimRepository.findByTenantIdOrderByCreatedAtDesc(tenantId)

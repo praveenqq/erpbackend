@@ -8,4 +8,6 @@ import java.util.UUID;
 public interface DepartmentRepository extends JpaRepository<DepartmentJpaEntity, UUID> {
 
     Optional<DepartmentJpaEntity> findByTenantIdAndCompanyIdAndCode(UUID tenantId, UUID companyId, String code);
+
+    java.util.List<DepartmentJpaEntity> findByTenantIdAndCompanyId(UUID tenantId, UUID companyId);
 }

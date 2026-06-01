@@ -10,6 +10,10 @@ public final class PermissionCode {
     public static final String TENANT_CANCEL = "TENANT_CANCEL";
     public static final String TENANT_ARCHIVE = "TENANT_ARCHIVE";
     public static final String TENANT_SUPPORT_ACCESS = "TENANT_SUPPORT_ACCESS";
+    public static final String USER_VIEW = "USER_VIEW";
+    public static final String USER_MANAGE = "USER_MANAGE";
+    public static final String ROLE_VIEW = "ROLE_VIEW";
+    public static final String ROLE_MANAGE = "ROLE_MANAGE";
     public static final String SUBSCRIPTION_VIEW = "SUBSCRIPTION_VIEW";
     public static final String SUBSCRIPTION_CREATE = "SUBSCRIPTION_CREATE";
     public static final String SUBSCRIPTION_ACTIVATE = "SUBSCRIPTION_ACTIVATE";
@@ -21,6 +25,8 @@ public final class PermissionCode {
     public static final String SUBSCRIPTION_VIEW_BILLING = "SUBSCRIPTION_VIEW_BILLING";
     public static final String SUBSCRIPTION_MANAGE = "SUBSCRIPTION_MANAGE";
     public static final String MODULE_ENABLE = "MODULE_ENABLE";
+    public static final String EMPLOYEE_VIEW = "EMPLOYEE_VIEW";
+    public static final String EMPLOYEE_MANAGE = "EMPLOYEE_MANAGE";
     public static final String EMPLOYEE_CREATE = "EMPLOYEE_CREATE";
     public static final String LEAVE_APPROVE = "LEAVE_APPROVE";
     public static final String EXPENSE_APPROVE = "EXPENSE_APPROVE";

@@ -1,3 +1,4 @@
+# Optional legacy dev profile. Prefer `local` for production-like demos.
 spring:
   datasource:
     url: jdbc:postgresql://${ERP_DB_HOST:localhost}:${ERP_DB_PORT:5432}/${ERP_DB_NAME:erp_db}
@@ -15,15 +16,19 @@ spring:
     password: ${ERP_DB_APP_PASSWORD:erp_app_password}
 
 erp:
-  tenancy:
-    allow-header-resolver: true
   dev:
-    enabled: true
+    enabled: ${ERP_DEV_AUTH_ENABLED:false}
     auth-token: dev-token
     user-id: 00000000-0000-4000-8000-000000000001
     tenant-id: 00000000-0000-4000-8000-000000000002
-    bypass-membership: true
-    bypass-operational-guard: true
+    bypass-membership: false
+    bypass-operational-guard: false
+  security:
+    keycloak:
+      enabled: ${ERP_KEYCLOAK_ENABLED:true}
+      issuer-uri: ${ERP_KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/erp}
+  tenancy:
+    allow-header-resolver: false
 
 logging:
   level:

@@ -1,19 +1,20 @@
 package com.yourcompany.erp.platform.moduleaccess.api.dto;
 
-import com.yourcompany.erp.platform.moduleaccess.domain.ModuleCode;
-import com.yourcompany.erp.platform.moduleaccess.domain.ModuleType;
 import lombok.Builder;
 import lombok.Value;
 
+/**
+ * Matches frontend OpenAPI contract ({@code code}, {@code path}, {@code enabled}).
+ */
 @Value
 @Builder
 public class NavigationItemResponse {
-    ModuleCode moduleCode;
+    String code;
     String label;
-    ModuleType moduleType;
-    String routePath;
-    boolean visible;
-    boolean accessible;
+    String path;
+    String icon;
+    boolean enabled;
     String blockedReason;
+    String reasonMessage;
     String entitlementStatus;
 }

@@ -2,8 +2,6 @@ package com.yourcompany.erp.platform.moduleaccess.application;
 
 import com.yourcompany.erp.platform.moduleaccess.api.dto.NavigationItemResponse;
 import com.yourcompany.erp.platform.moduleaccess.api.dto.NavigationResponse;
-import com.yourcompany.erp.platform.moduleaccess.domain.ModuleCode;
-import com.yourcompany.erp.platform.moduleaccess.domain.ModuleType;
 import com.yourcompany.erp.platform.provisioning.internal.ProvisioningInternalApi;
 import com.yourcompany.erp.security.currentuser.CurrentUserProvider;
 import lombok.RequiredArgsConstructor;
@@ -35,27 +33,25 @@ public class NavigationQueryService {
 
         List<NavigationItemResponse> items = new ArrayList<>();
         for (var view : moduleEntitlementQueryService.getModuleViews(tenantId)) {
-            if (!view.canAccess()) {
+            if (!ModuleNavigationPathMapper.isNavigable(view.moduleCode())) {
                 continue;
             }
             if (!ModulePermissionMapper.hasViewPermission(view.moduleCode(), userPermissions)) {
                 continue;
             }
             var definition = moduleRegistry.find(view.moduleCode()).orElse(null);
-            boolean blockedBySetup = !setupComplete && provisioningInternalApi.requiresSetupForModule(view.moduleCode());
+            boolean enabled = view.canAccess();
             items.add(NavigationItemResponse.builder()
-                    .moduleCode(view.moduleCode())
+                    .code(view.moduleCode().name())
                     .label(definition != null ? definition.name() : view.moduleCode().name())
-                    .moduleType(definition != null ? definition.type() : ModuleType.OPERATIONS)
-                    .routePath("/" + view.moduleCode().name().toLowerCase().replace('_', '-'))
-                    .visible(true)
-                    .accessible(!blockedBySetup)
-                    .blockedReason(blockedBySetup ? "SETUP_INCOMPLETE" : null)
+                    .path(ModuleNavigationPathMapper.pathFor(view.moduleCode()))
+                    .enabled(enabled)
+                    .blockedReason(enabled ? null : view.reasonCode())
+                    .reasonMessage(enabled ? null : view.reasonMessage())
                     .entitlementStatus(view.entitlementStatus())
                     .build());
         }
-        items.sort(Comparator.comparing(NavigationItemResponse::getModuleType)
-                .thenComparing(i -> i.getLabel()));
+        items.sort(Comparator.comparing(NavigationItemResponse::getLabel));
         return NavigationResponse.builder()
                 .items(items)
                 .setupProgressPercent(setupProgress.setupProgressPercent())

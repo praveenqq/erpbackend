@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -26,6 +27,7 @@ public class SubscriptionLifecycleService {
     private final RemoveSubscriptionAddonUseCase removeSubscriptionAddonUseCase;
     private final ManualEntitlementRecalculateUseCase manualEntitlementRecalculateUseCase;
     private final SubscriptionPersistence subscriptionPersistence;
+    private final SubscriptionAddonService addonService;
 
     @Transactional
     public Subscription startTrial(UUID tenantId, UUID planId, int trialDays, UUID actorId) {
@@ -81,6 +83,11 @@ public class SubscriptionLifecycleService {
     @Transactional
     public void recalculateEntitlements(UUID subscriptionId, UUID actorId) {
         manualEntitlementRecalculateUseCase.execute(subscriptionId, actorId);
+    }
+
+    @Transactional(readOnly = true)
+    public List<SubscriptionAddonJpaEntity> listAddons(UUID subscriptionId) {
+        return addonService.listActive(subscriptionId);
     }
 
     @Transactional(readOnly = true)
